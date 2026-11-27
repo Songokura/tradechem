@@ -168,16 +168,17 @@ html.no-plate .rr{display:none}
 .hero .rr-coat{--o:var(--c)}
 .hero{--c:clamp(0,var(--stay) * 1.3 - .08,1)}
 .hero-in{position:absolute;inset:var(--hh) 0 0;z-index:5;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:20px max(20px,calc((100% - 1180px) / 2)) 36px;color:#fff;transform:translateY(calc(var(--stay) * -48px))}
-.h1{color:#fff;font-size:clamp(46px,min(8.6vw,11svh),116px);display:grid;width:100%;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.h1{color:#fff;font-size:clamp(34px,min(5.6vw,8.4svh),84px);display:grid;width:100%;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .h1 span{display:block;white-space:nowrap}
+.h1 .l2{font-size:.74em;color:#E7EAD0}
 .dirs{display:flex;flex-wrap:wrap;gap:8px}
 .dirs a{font:600 12px/1 var(--ft);letter-spacing:.08em;text-transform:uppercase;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(21,24,26,.86);color:#fff;white-space:nowrap;transition:background .25s,border-color .25s}
 .dirs a:hover{background:var(--olive);border-color:var(--olive)}
 .hero .lead{font-size:clamp(16px,1.3vw,19px);max-width:none;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 /* быстрая заявка: направление + телефон на первом экране */
-.hf-wrap{width:min(760px,100%);display:grid;gap:10px}
-.hform{width:100%;display:grid;grid-template-columns:minmax(150px,.9fr) minmax(170px,1fr) auto;gap:8px;background:rgba(21,24,26,.72);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:8px}
-.hform select,.hform input[type=tel]{width:100%;border:1px solid rgba(21,24,26,.12);background:#fff;border-radius:10px;padding:13px 14px;font:400 15px/1.4 var(--ft);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.hf-wrap{width:min(900px,100%);display:grid;gap:10px}
+.hform{width:100%;display:grid;grid-template-columns:minmax(140px,.9fr) minmax(140px,.85fr) minmax(170px,1fr) auto;gap:8px;background:rgba(21,24,26,.72);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:8px}
+.hform select,.hform input[type=tel],.hform input[type=text]{width:100%;border:1px solid rgba(21,24,26,.12);background:#fff;border-radius:10px;padding:13px 14px;font:400 15px/1.4 var(--ft);color:var(--ink);transition:border-color .2s,box-shadow .2s}
 .hform select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23797746' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center}
 .hform select:invalid{color:var(--steel)}
 .hform option{color:var(--ink)}
@@ -192,7 +193,8 @@ html.no-plate .rr{display:none}
 .hf-note{font:400 14px/1.5 var(--ft);color:#fff;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;text-shadow:0 1px 6px rgba(0,0,0,.55)}
 .hf-ig{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:1px;transition:border-color .25s}
 .hf-ig:hover{border-bottom-color:#fff}
-@media(max-width:760px){.hform{grid-template-columns:1fr;gap:8px}.hform .btn{width:100%}}
+@media(max-width:980px){.hform{grid-template-columns:1fr 1fr}.hform input[type=tel]{grid-column:1/-1}.hform .btn{grid-column:1/-1;width:100%}}
+@media(max-width:700px){.h1{font-size:clamp(28px,8.4vw,44px)}.h1 span{white-space:normal}.h1 .l2{font-size:.78em}}
 @media(max-width:700px){
   .hero-in{justify-content:flex-end;gap:14px;padding-bottom:28px}
   .kick{font-size:11px;letter-spacing:.14em}
@@ -453,7 +455,8 @@ html.js .tbento .rv:nth-child(5){transition-delay:.32s}
 html.js .gi-txt .rv:nth-child(2){transition-delay:.08s}html.js .gi-txt .rv:nth-child(3){transition-delay:.16s}html.js .gi-txt .rv:nth-child(4){transition-delay:.24s}html.js .gi-txt .rv:nth-child(5){transition-delay:.32s}
 
 /* ---------- казахская версия: кегль под более длинные строки ---------- */
-html[lang="kk"] .h1{font-size:clamp(40px,min(7.6vw,10svh),104px)}
+html[lang="kk"] .h1{font-size:clamp(32px,min(5.2vw,8svh),78px)}
+@media(max-width:700px){html[lang="kk"] .h1{font-size:clamp(26px,7.8vw,40px)}}
 html[lang="kk"] .h2{font-size:clamp(27px,min(4.5vw,7svh),54px)}
 html[lang="kk"] .nav a{padding:8px 7px;font-size:12.5px}
 html[lang="kk"] .dirs a{font-size:11px;letter-spacing:.05em}

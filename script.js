@@ -44,7 +44,7 @@ function loadKK(done){
 }
 
 /* тексты заявки, которая уходит в WhatsApp после отправки формы */
-var MSG_RU = {hello:"Здравствуйте! Заявка с сайта TradeChem.", reason:"Причина", name:"Имя", phone:"Телефон", note:"Комментарий", item:"Позиция: {n} ({t})", area:"Площадь объекта"};
+var MSG_RU = {hello:"Здравствуйте! Заявка с сайта TradeChem.", reason:"Причина", name:"Имя", phone:"Телефон", note:"Комментарий", item:"Позиция: {n} ({t})", area:"Площадь объекта", city:"Город"};
 function MSG(){ return (curLang() === "kk" && KK && KK.msg) ? KK.msg : MSG_RU; }
 
 /* ---------------- ПЕРЕВОД ---------------- */
@@ -54,6 +54,7 @@ function snapshot(){
   document.querySelectorAll("[data-i-alt]").forEach(function(el){ RU[el.dataset.iAlt] = el.alt; });
   document.querySelectorAll("[data-i-aria]").forEach(function(el){ RU[el.dataset.iAria] = el.getAttribute("aria-label"); });
   document.querySelectorAll("[data-i-c]").forEach(function(el){ RU[el.dataset.iC] = el.getAttribute("content"); });
+  document.querySelectorAll("[data-i-ph]").forEach(function(el){ RU[el.dataset.iPh] = el.getAttribute("placeholder"); });
 }
 function pick(k, kk){ return (kk && KZ[k] !== undefined) ? KZ[k] : RU[k]; }
 function curLang(){ return root.lang === "kk" ? "kk" : "ru"; }
@@ -72,6 +73,9 @@ function applyLang(lang){
   });
   document.querySelectorAll("[data-i-c]").forEach(function(el){
     var v = pick(el.dataset.iC, kk); if (v !== undefined) el.setAttribute("content", v);
+  });
+  document.querySelectorAll("[data-i-ph]").forEach(function(el){
+    var v = pick(el.dataset.iPh, kk); if (v !== undefined) el.setAttribute("placeholder", v);
   });
   var og = document.querySelector('meta[property="og:locale"]');
   if (og) og.setAttribute("content", kk ? "kk_KZ" : "ru_RU");
@@ -437,15 +441,19 @@ function normPhone(v){
 }
 function fld(f, n){ return f.elements[n] || null; }
 
-function wireForm(f, okEl, errEl){
+function wireForm(f, okEl, errEl, errCity){
   if (!f) return;
-  var phone = fld(f, "phone");
+  var phone = fld(f, "phone"), city = fld(f, "Город");
   if (!phone) return;
   function good(){ return !!normPhone(phone.value); }
+  function cityOk(){ return !city || city.value.trim().length >= 2; }
   phone.addEventListener("input", function(){
     var v = phone.value.replace(/[^\d+()\-\s]/g, "");
     if (v !== phone.value) phone.value = v;
     if (good()){ phone.classList.remove("is-bad"); if (errEl) errEl.hidden = true; }
+  });
+  if (city) city.addEventListener("input", function(){
+    if (cityOk()){ city.classList.remove("is-bad"); if (errCity) errCity.hidden = true; }
   });
   /* Проверка на window в фазе захвата - раньше трекера LeadBot (он слушает submit на document).
      Незаполненная заявка и бот-ловушка не доходят ни до бота, ни до Google Ads. */
@@ -453,14 +461,18 @@ function wireForm(f, okEl, errEl){
     if (e.target !== f) return;
     var hp = fld(f, "hp_extra");
     if (hp && hp.value) { e.preventDefault(); e.stopPropagation(); return; }
-    if (!good()){
+    var badPhone = !good(), badCity = !cityOk();
+    if (badPhone || badCity){
       e.preventDefault(); e.stopPropagation();
-      phone.classList.add("is-bad");
-      if (errEl) errEl.hidden = false;
+      phone.classList.toggle("is-bad", badPhone);
+      if (city) city.classList.toggle("is-bad", badCity);
+      if (errEl) errEl.hidden = !badPhone;
+      if (errCity) errCity.hidden = !badCity;
       if (okEl) okEl.hidden = true;
-      phone.focus();
+      (badCity ? city : phone).focus();
       return;
     }
+    if (city) city.value = city.value.trim();
     var nm = fld(f, "name");
     if (nm) nm.value = nm.value.trim();
     phone.value = normPhone(phone.value);   /* в бот уходит номер в едином виде */
@@ -472,11 +484,13 @@ function wireForm(f, okEl, errEl){
     [[fld(f, "Причина обращения"), M.reason], [fld(f, "Площадь объекта"), M.area || "Площадь объекта"]].forEach(function(x){
       if (x[0] && x[0].value) parts.push(x[1] + ": " + x[0].options[x[0].selectedIndex].textContent.trim());
     });
+    if (city && city.value) parts.push(M.city + ": " + city.value);
     var msg = fld(f, "msg"), nm = fld(f, "name");
     if (msg && msg.value.trim()) parts.push(M.note + ": " + msg.value.trim());
     if (nm && nm.value) parts.push(M.name + ": " + nm.value);
     parts.push(M.phone + ": " + phone.value);
     if (errEl) errEl.hidden = true;
+    if (errCity) errCity.hidden = true;
     if (okEl) okEl.hidden = false;
     /* Google Ads: конверсия «Отправка формы для потенциальных клиентов» */
     conv("lead");
@@ -484,8 +498,8 @@ function wireForm(f, okEl, errEl){
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(parts.join("\n")), "_blank", "noopener");
   });
 }
-wireForm(form, document.getElementById("fmok"), document.getElementById("fmerr"));
-wireForm(document.getElementById("zayavka-top"), document.getElementById("hfok"), document.getElementById("hferr"));
+wireForm(form, document.getElementById("fmok"), document.getElementById("fmerr"), document.getElementById("fmerrc"));
+wireForm(document.getElementById("zayavka-top"), document.getElementById("hfok"), document.getElementById("hferr"), document.getElementById("hferrc"));
 
 /* ---------------- СТАРТ ---------------- */
 snapshot();
