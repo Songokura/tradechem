@@ -27,7 +27,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/onest-400-cyrillic.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/photo/hero-m.webp" media="(max-width: 700px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/photo/hero.webp" media="(min-width: 701px)" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261127-1">
+<link rel="stylesheet" href="styles.css?v=20261127-2">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18437463192"></script>
 <script>
@@ -39,6 +39,7 @@
   /* Ярлыки конверсий Google Ads - используются в script.js. Основная цель - отправка заявки,
      клик по WhatsApp считается дополнительной целью (в кабинете не основная). */
   window.TC_CONV = {
+    phone: 'AW-18437463192/fXuTCPH0kfEcEJi51ddE',  /* Интерактивные номера телефонов: клик по номеру */
     lead: 'AW-18437463192/n4ceCMOLkvEcEJi51ddE',   /* Отправка формы для потенциальных клиентов */
     contact: 'AW-18437463192/fPLBCI7Hk_EcEJi51ddE' /* Контакт: клик по WhatsApp, дополнительная */
   };
@@ -54,6 +55,7 @@
   "logo": "https://trade-chem.kz/assets/icon-512.png",
   "image": "https://trade-chem.kz/assets/og-image.jpg",
   "email": "too.tradechem@gmail.com",
+  "telephone": "+7 771 320 37 40",
   "foundingDate": "2023",
   "address": {"@type": "PostalAddress", "addressLocality": "Астана", "addressCountry": "KZ"},
   "areaServed": "KZ",
@@ -74,6 +76,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ic-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
   <symbol id="ic-ig" viewBox="0 0 24 24"><defs><linearGradient id="igg" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".7" stop-color="#D62976"/><stop offset="1" stop-color="#962FBF"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igg)" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#igg)" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="url(#igg)"/></symbol>
+  <symbol id="ic-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></symbol>
   <symbol id="ic-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -94,6 +97,7 @@
       <a href="#kontakty" data-i="nav.kt">Контакты</a>
     </nav>
     <div class="hdr-right">
+      <a class="hdr-tel" href="tel:+77713203740" aria-label="Позвонить: +7 771 320 37 40" data-i-aria="a.call"><svg width="18" height="18" aria-hidden="true"><use href="#ic-tel"/></svg><span>+7 771 320 37 40</span></a>
       <a class="hdr-ig" href="https://www.instagram.com/tradechem2025" target="_blank" rel="noopener" aria-label="Instagram TradeChem"><svg width="18" height="18" aria-hidden="true"><use href="#ic-ig"/></svg></a>
       <div class="lang" role="group" aria-label="Язык сайта" data-i-aria="a.lang">
         <button type="button" data-lang="ru" class="is-active" aria-pressed="true">RU</button>
@@ -119,6 +123,7 @@
   </nav>
   <div class="mnav-c">
     <a href="#zayavka" data-lead="menu" class="btn btn-solid" data-i="b.lead">Оставить заявку</a>
+    <a class="btn btn-ghost-w mnav-tel" href="tel:+77713203740"><svg width="18" height="18" aria-hidden="true"><use href="#ic-tel"/></svg><span>+7 771 320 37 40</span></a>
     <div class="mnav-r">
       <a class="btn btn-ghost-w" href="https://wa.me/77713203740" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#ic-wa"/></svg><span>WhatsApp</span></a>
       <a class="btn btn-ghost-w" href="https://www.instagram.com/tradechem2025" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#ic-ig"/></svg><span>Instagram</span></a>
@@ -678,6 +683,7 @@
       <div class="kinfo rv">
         <p class="kcity" data-i="kt.city">Астана, Казахстан</p>
         <p class="kfrom" data-i="kt.geo">Доставка по всему Казахстану</p>
+        <a class="ktel" href="tel:+77713203740"><svg width="22" height="22" aria-hidden="true"><use href="#ic-tel"/></svg><span>+7 771 320 37 40</span></a>
         <a class="kwa" href="https://wa.me/77713203740" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#ic-wa"/></svg><span data-i="b.wa">Написать в WhatsApp</span></a>
         <a class="kig" href="https://www.instagram.com/tradechem2025" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#ic-ig"/></svg><span data-i="b.ig">Мы в Instagram</span></a>
         <a class="kmail" href="mailto:too.tradechem@gmail.com">too.tradechem@gmail.com</a>
@@ -698,11 +704,12 @@
 </footer>
 
 <nav class="bar" id="bar" aria-label="Быстрая связь" data-i-aria="a.bar">
+  <a class="bar-tel" href="tel:+77713203740" aria-label="Позвонить" data-i-aria="a.call2"><svg width="20" height="20" aria-hidden="true"><use href="#ic-tel"/></svg></a>
   <a class="bar-wa" href="https://wa.me/77713203740" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" aria-hidden="true"><use href="#ic-wa"/></svg><span>WhatsApp</span></a>
   <a class="bar-lead" href="#zayavka" data-lead="bar" data-i="b.lead">Оставить заявку</a>
   <a class="bar-ig" href="https://www.instagram.com/tradechem2025" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" aria-hidden="true"><use href="#ic-ig"/></svg></a>
 </nav>
 
-<script src="script.js?v=20261127-1" defer></script>
+<script src="script.js?v=20261127-2" defer></script>
 </body>
 </html>

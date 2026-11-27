@@ -24,6 +24,11 @@ document.addEventListener("click", function(e){
   var a = e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
   if (a) conv("contact");
 });
+/* клик по номеру телефона - конверсия «Интерактивные номера телефонов» (основная) */
+document.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+  if (a) conv("phone");
+});
 
 /* ---------------- КАЗАХСКИЙ СЛОВАРЬ ----------------
    Лежит в assets/lang/kk.js и грузится только когда человек сам выбрал KZ
