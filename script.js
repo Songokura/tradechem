@@ -229,13 +229,13 @@ function update(){
     pw.classList.toggle("gone", exit >= 1);
     if (enter > 0.62) pw.classList.add("on");
   });
-  /* липкая панель: после 55 % первого экрана, прячется на контактах */
-  if (bar) bar.classList.toggle("show", scrollY > H * 0.55 && !(kTop < H * 0.6));
+  /* липкая панель: видна сразу с первого экрана, прячется на контактах */
+  if (bar) bar.classList.toggle("show", !(kTop < H * 0.6));
 }
 if (RED) {
   root.classList.add("no-plate");
   pws.forEach(function(pw){ pw.classList.add("on"); });
-  if (bar) addEventListener("scroll", function(){ bar.classList.toggle("show", scrollY > innerHeight * 0.55); }, {passive:true});
+  if (bar) bar.classList.add("show");
 } else {
   var tick = false;
   addEventListener("scroll", function(){
@@ -249,6 +249,11 @@ if (RED) {
   update();
 }
 window.plateSync = function(){ update(); };
+/* поле в фокусе (открыта клавиатура) - панель не закрывает его снизу */
+if (bar) {
+  document.addEventListener("focusin", function(e){ if (e.target.matches("input,select,textarea")) document.body.classList.add("typing"); });
+  document.addEventListener("focusout", function(){ document.body.classList.remove("typing"); });
+}
 
 /* ---------------- СЦЕНА ГЕРОЯ ----------------
    Стальная балка в разрезе с защитным слоем. Три испытания: огонь (слой вспучивается в пену),
